@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planify | Pricing Plans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+  <nav class="nav"><a class="brand" href="#"><span>p.</span> planify</a><a href="#pricing">Explore plans ↗</a></nav>
+  <header class="hero">
+    <p class="eyebrow">✦ PRICING THAT SCALES WITH YOU</p>
+    <h1>Choose a plan.<br><em>Build something great.</em></h1>
+    <p class="intro">Simple, transparent pricing for teams and individuals at every stage.</p>
+    <div class="billing">
+      <span id="monthly-label" class="chosen">Monthly</span>
+      <button id="billing-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Switch to yearly billing"><i></i></button>
+      <span id="yearly-label">Yearly</span><b>SAVE 20%</b>
+    </div>
+  </header>
+  <section id="pricing" class="cards">
+    <article class="card">
+      <div class="icon starter">✳</div><small>FOR GETTING STARTED</small><h2>Starter</h2>
+      <p class="desc">The essentials to organize your work and find your flow.</p>
+      <div class="price"><sup>₹</sup><strong data-monthly="0" data-yearly="0">0</strong><span>/ month</span></div>
+      <p class="billing-note">Free forever</p>
+      <a class="button light" href="mailto:hello@example.com?subject=Starter%20Plan">Get started <b>→</b></a>
+      <hr><small>WHAT'S INCLUDED</small>
+      <ul><li>✓ Up to 3 projects</li><li>✓ Basic task management</li><li>✓ 1 GB secure storage</li><li>✓ Community support</li></ul>
+    </article>
+    <article class="card featured">
+      <div class="ribbon blue">MOST POPULAR</div>
+      <div class="icon pro">✦</div><small>FOR BUILDING MOMENTUM</small><h2>Pro</h2>
+      <p class="desc">More power and flexibility to turn ambitious ideas into results.</p>
+      <div class="price"><sup>₹</sup><strong data-monthly="499" data-yearly="399">499</strong><span>/ month</span></div>
+      <p class="billing-note dynamic-note">Billed monthly</p>
+      <a class="button dark" href="mailto:hello@example.com?subject=Pro%20Plan">Start 14-day trial <b>→</b></a>
+      <hr><small>EVERYTHING IN STARTER, PLUS</small>
+      <ul><li>✓ Unlimited projects</li><li>✓ Advanced analytics</li><li>✓ 50 GB secure storage</li><li>✓ Priority email support</li><li>✓ Team collaboration</li></ul>
+    </article>
+    <article class="card">
+      <div class="ribbon purple">BEST VALUE</div>
+      <div class="icon business">⌘</div><small>FOR TEAMS THAT GO FURTHER</small><h2>Business</h2>
+      <p class="desc">Advanced tools to bring your people, projects and progress together.</p>
+      <div class="price"><sup>₹</sup><strong data-monthly="999" data-yearly="799">999</strong><span>/ month</span></div>
+      <p class="billing-note dynamic-note">Billed monthly</p>
+      <a class="button light" href="mailto:hello@example.com?subject=Business%20Plan">Choose Business <b>→</b></a>
+      <hr><small>EVERYTHING IN PRO, PLUS</small>
+      <ul><li>✓ Unlimited team members</li><li>✓ Advanced permissions</li><li>✓ 500 GB secure storage</li><li>✓ Dedicated support</li><li>✓ Custom team workflows</li></ul>
+    </article>
+  </section>
+  <aside class="assurance"><span>✓</span><p><strong>All plans include</strong> secure cloud access, regular updates and the freedom to upgrade whenever you're ready.</p></aside>
+  <footer>© 2026 Planify. Make progress, together. <span>Thoughtful tools for meaningful work.</span></footer>
+</main>
+<script src="script.js"></script>
+</body></html>
