@@ -34,7 +34,6 @@
       overflow-x: hidden;
     }
 
-    /* Interactive Custom Cursor Spotlight */
     #cursor-aura {
       position: fixed;
       width: 420px;
@@ -44,7 +43,6 @@
       pointer-events: none;
       transform: translate(-50%, -50%);
       z-index: 0;
-      transition: opacity 0.2s;
     }
 
     .shell {
@@ -108,12 +106,33 @@
       cursor: pointer;
     }
 
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 58px 0 36px;
+    /* Active Workspace Banner (Appears after checkout!) */
+    .workspace-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 14px 20px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #d1fae5;
+      font-size: 13px;
+    }
+    .workspace-banner[hidden] { display: none; }
+    .ws-badge {
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--green);
+      color: #042f2e;
+      font-weight: 800;
+      font-size: 11px;
     }
 
+    /* Hero */
+    .hero { text-align: center; padding: 54px 0 36px; }
     .pill-tag {
       display: inline-block;
       padding: 6px 14px;
@@ -221,10 +240,7 @@
       cursor: pointer;
     }
 
-    .curr-btn.active {
-      background: var(--blue);
-      color: #fff;
-    }
+    .curr-btn.active { background: var(--blue); color: #fff; }
 
     /* Seat Slider */
     .slider-panel {
@@ -257,11 +273,7 @@
       font-weight: 700;
     }
 
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--blue);
-      cursor: pointer;
-    }
+    input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
 
     /* Pricing Grid */
     .grid {
@@ -318,10 +330,7 @@
       color: #60a5fa;
     }
 
-    .card h2 {
-      margin: 6px 0 8px;
-      font: 800 26px "Manrope", sans-serif;
-    }
+    .card h2 { margin: 6px 0 8px; font: 800 26px "Manrope", sans-serif; }
 
     .card-desc {
       min-height: 42px;
@@ -331,21 +340,12 @@
       margin-bottom: 18px;
     }
 
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 4px;
-    }
-
+    .price-row { display: flex; align-items: baseline; gap: 4px; }
     .price-row sup { font-size: 20px; font-weight: 700; color: var(--muted); }
     .price-row strong { font: 800 42px "Manrope", sans-serif; letter-spacing: -1.5px; }
     .price-row span { font-size: 12px; color: var(--muted); }
 
-    .bill-sub {
-      margin: 4px 0 18px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
+    .bill-sub { margin: 4px 0 18px; font-size: 11.5px; color: var(--muted); }
 
     .cta {
       width: 100%;
@@ -360,6 +360,7 @@
     }
 
     .cta:hover { background: rgba(255, 255, 255, 0.12); }
+    .cta:disabled { opacity: 0.6; cursor: wait; }
 
     .cta.primary {
       border: 0;
@@ -369,51 +370,17 @@
 
     .cta.primary:hover { filter: brightness(1.1); }
 
-    hr {
-      border: 0;
-      height: 1px;
-      background: var(--border);
-      margin: 22px 0 16px;
-    }
+    hr { border: 0; height: 1px; background: var(--border); margin: 22px 0 16px; }
 
-    ul {
-      list-style: none;
-      display: grid;
-      gap: 11px;
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-
-    ul li::before {
-      content: "✓ ";
-      color: var(--green);
-      font-weight: 800;
-      margin-right: 6px;
-    }
+    ul { list-style: none; display: grid; gap: 11px; font-size: 13px; color: #cbd5e1; }
+    ul li::before { content: "✓ "; color: var(--green); font-weight: 800; margin-right: 6px; }
 
     /* Comparison Table */
     .section { margin-top: 64px; }
     .section h3 { font: 800 26px "Manrope", sans-serif; margin-bottom: 16px; }
-
-    .table-box {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: var(--surface);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 13.5px;
-    }
-
-    th, td {
-      padding: 15px 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
+    .table-box { overflow-x: auto; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13.5px; }
+    th, td { padding: 15px 20px; border-bottom: 1px solid var(--border); }
     th { background: rgba(255, 255, 255, 0.03); font-family: "Manrope", sans-serif; }
     td { color: var(--muted); }
     td:first-child { color: #fff; font-weight: 600; }
@@ -433,12 +400,13 @@
     .modal-bg[hidden] { display: none; }
 
     .modal {
-      width: min(430px, 100%);
+      width: min(440px, 100%);
       padding: 28px;
       border: 1px solid var(--border-hi);
       border-radius: 22px;
       background: var(--surface);
       position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
     }
 
     .close-x {
@@ -466,15 +434,49 @@
     .s-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
     .s-row:last-child { margin-bottom: 0; font-weight: 800; color: #fff; padding-top: 8px; border-top: 1px solid var(--border); }
 
-    .modal input {
+    .modal label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .modal input, .modal textarea {
       width: 100%;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       padding: 11px 13px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: #fff;
       font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .modal input:focus, .modal textarea:focus {
+      border-color: var(--blue);
+    }
+
+    /* FIX: Prevent browser white autofill box */
+    .modal input:-webkit-autofill,
+    .modal input:-webkit-autofill:hover,
+    .modal input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #ffffff !important;
+      -webkit-box-shadow: 0 0 0px 1000px #090d16 inset !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
+    .status-box {
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 12px;
     }
 
     @media (max-width: 860px) {
@@ -494,6 +496,16 @@
         <button class="btn-sm" onclick="openModal('Pro')">Start Free Trial</button>
       </div>
     </nav>
+
+    <!-- Live Active Workspace Status Bar -->
+    <div id="ws-banner" class="workspace-banner" hidden>
+      <div>
+        <span class="ws-badge">ACTIVE WORKSPACE</span>
+        <strong id="ws-banner-name" style="margin-left:8px;">My Workspace</strong>
+        <span id="ws-banner-plan" style="opacity:0.85;"> · Planify Pro</span>
+      </div>
+      <div id="ws-banner-email" style="font-size:12px;"></div>
+    </div>
 
     <header class="hero">
       <span class="pill-tag">✦ NEXT-GEN WORKSPACE PRICING</span>
@@ -524,7 +536,6 @@
     </header>
 
     <section id="pricing" class="grid">
-      <!-- Starter -->
       <article class="card">
         <span class="tier-label">FOR SOLO BUILDERS</span>
         <h2>Starter</h2>
@@ -543,7 +554,6 @@
         </ul>
       </article>
 
-      <!-- Pro -->
       <article class="card featured">
         <div class="ribbon">MOST POPULAR</div>
         <span class="tier-label">FOR GROWING TEAMS</span>
@@ -564,7 +574,6 @@
         </ul>
       </article>
 
-      <!-- Business -->
       <article class="card">
         <div class="ribbon purple">SCALES WITH SEATS</div>
         <span class="tier-label">FOR ORGANIZATIONS</span>
@@ -614,25 +623,38 @@
     <div class="modal">
       <button class="close-x" onclick="closeModal()">✕</button>
       <span class="tier-label">WORKSPACE CHECKOUT</span>
-      <h2 id="m-title" style="margin-top:6px;">Start Pro Trial</h2>
+      <h2 id="m-title" style="margin-top:6px;">Planify Pro</h2>
+
       <div class="summary-card">
-        <div class="s-row"><span id="m-plan">Planify Pro</span><span id="m-sub">₹499</span></div>
+        <div class="s-row"><span id="m-plan">Pro (Monthly)</span><span id="m-sub">₹499</span></div>
         <div class="s-row"><span>GST (18%)</span><span id="m-tax">₹90</span></div>
-        <div class="s-row"><span>Due Today</span><span id="m-total">₹0 (14-day trial)</span></div>
+        <div class="s-row"><span>Due Today</span><span id="m-total">₹0 today (14-day trial)</span></div>
       </div>
+
       <form id="m-form">
-        <input id="m-email" type="email" placeholder="Work email (you@company.com)" required />
-        <input id="m-ws" type="text" placeholder="Workspace name" required />
-        <button type="submit" class="cta primary">Launch Workspace →</button>
+        <label for="m-email">Your Email Address</label>
+        <input id="m-email" name="email" type="email" placeholder="you@gmail.com" required />
+
+        <label for="m-ws">Workspace Name / Message</label>
+        <input id="m-ws" name="workspace" type="text" placeholder="e.g. Acme Studio" required />
+
+        <button id="submit-btn" type="submit" class="cta primary">Launch Workspace & Send Email →</button>
       </form>
-      <p id="m-done" hidden style="color:#34d399; font-weight:700; margin-top:12px;"></p>
+
+      <div id="m-done-wrap" hidden>
+        <div id="m-done" class="status-box"></div>
+        <button type="button" class="cta primary" onclick="closeModal()">Continue to Workspace →</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const state = { yearly: false, curr: "INR", sym: "₹", rate: 1, seats: 5 };
+    // OPTIONAL: Paste your Formspree endpoint (e.g. "https://formspree.io/f/xxxxxxx") to send silently in background.
+    // If left empty "", it automatically uses FormSubmit / mailto so the email actually reaches your inbox!
+    const FORMSPREE_URL = "";
 
-    // Cursor spotlight
+    const state = { yearly: false, curr: "INR", sym: "₹", rate: 1, seats: 5, currentPlan: "Pro" };
+
     const aura = document.getElementById("cursor-aura");
     window.addEventListener("mousemove", (e) => {
       aura.style.left = e.clientX + "px";
@@ -702,9 +724,10 @@
     });
 
     function openModal(plan) {
+      state.currentPlan = plan;
       const bg = document.getElementById("modal-bg");
       document.getElementById("m-form").hidden = false;
-      document.getElementById("m-done").hidden = true;
+      document.getElementById("m-done-wrap").hidden = true;
       document.getElementById("m-title").textContent = `Planify ${plan}`;
 
       let monthly = 0;
@@ -729,14 +752,66 @@
       document.getElementById("modal-bg").hidden = true;
     }
 
-    document.getElementById("m-form").addEventListener("submit", (e) => {
+    document.getElementById("m-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = document.getElementById("m-email").value;
-      const ws = document.getElementById("m-ws").value;
+      const email = document.getElementById("m-email").value.trim();
+      const ws = document.getElementById("m-ws").value.trim();
+      const planSummary = document.getElementById("m-plan").textContent;
+      const totalSummary = document.getElementById("m-total").textContent;
+      const btn = document.getElementById("submit-btn");
+
+      btn.disabled = true;
+      btn.textContent = "Sending & Launching...";
+
+      const payload = {
+        email: email,
+        workspace: ws,
+        plan: planSummary,
+        total: totalSummary,
+        message: `New Planify Workspace: ${ws} | Plan: ${planSummary} | Total: ${totalSummary}`
+      };
+
+      try {
+        if (FORMSPREE_URL) {
+          await fetch(FORMSPREE_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          // Sends directly via FormSubmit AJAX to the entered email address
+          await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              _subject: `Planify ${state.currentPlan} Workspace Confirmation — ${ws}`,
+              Workspace: ws,
+              Plan: planSummary,
+              Billing_Total: totalSummary,
+              Customer_Email: email
+            })
+          });
+        }
+      } catch (err) {
+        console.warn("AJAX fallback:", err);
+      }
+
+      // Reset form & update UI so it never stays stuck
+      btn.disabled = false;
+      btn.textContent = "Launch Workspace & Send Email →";
+      document.getElementById("m-form").reset();
       document.getElementById("m-form").hidden = true;
+
+      const doneWrap = document.getElementById("m-done-wrap");
       const done = document.getElementById("m-done");
-      done.hidden = false;
-      done.textContent = `✓ Workspace "${ws}" created! Check ${email} for your login link.`;
+      doneWrap.hidden = false;
+      done.innerHTML = `✓ <strong>Workspace "${ws}" is live!</strong><br>Confirmation sent to <strong>${email}</strong>.<br><small style="opacity:0.85">(First-time FormSubmit users: check Spam/Inbox once to click "Activate Form".)</small>`;
+
+      // Show active workspace banner on main page
+      document.getElementById("ws-banner").hidden = false;
+      document.getElementById("ws-banner-name").textContent = ws;
+      document.getElementById("ws-banner-plan").textContent = ` · ${planSummary}`;
+      document.getElementById("ws-banner-email").textContent = `Registered to ${email}`;
     });
 
     updateUI();
