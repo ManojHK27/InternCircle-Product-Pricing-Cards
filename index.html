@@ -7,12 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <!-- EmailJS Browser SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-    const EMAILJS_PUBLIC_KEY = "paste_your_public_key_here";
-const EMAILJS_SERVICE_ID = "paste_your_service_id_here";
-const EMAILJS_TEMPLATE_ID = "paste_your_template_id_here";
-  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -354,6 +348,9 @@ const EMAILJS_TEMPLATE_ID = "paste_your_template_id_here";
     .bill-sub { margin: 4px 0 18px; font-size: 11.5px; color: var(--muted); }
 
     .cta {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
       width: 100%;
       padding: 13px;
       border-radius: 12px;
@@ -366,7 +363,6 @@ const EMAILJS_TEMPLATE_ID = "paste_your_template_id_here";
     }
 
     .cta:hover { background: rgba(255, 255, 255, 0.12); }
-    .cta:disabled { opacity: 0.6; cursor: wait; }
 
     .cta.primary {
       border: 0;
@@ -483,14 +479,9 @@ const EMAILJS_TEMPLATE_ID = "paste_your_template_id_here";
       margin-bottom: 12px;
     }
 
-    .error-box {
-      padding: 12px;
-      border-radius: 10px;
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
-      font-size: 12px;
-      margin-bottom: 12px;
+    .btn-stack {
+      display: grid;
+      gap: 10px;
     }
 
     @media (max-width: 860px) {
@@ -645,35 +636,27 @@ const EMAILJS_TEMPLATE_ID = "paste_your_template_id_here";
         <div class="s-row"><span>Due Today</span><span id="m-total">₹0 today (14-day trial)</span></div>
       </div>
 
-      <div id="m-error" class="error-box" hidden></div>
-
       <form id="m-form">
         <label for="m-email">Your Email Address</label>
-        <input id="m-email" name="to_email" type="email" placeholder="you@gmail.com" required />
+        <input id="m-email" type="email" placeholder="you@gmail.com" required />
 
         <label for="m-ws">Workspace Name</label>
-        <input id="m-ws" name="workspace" type="text" placeholder="e.g. Acme Studio" required />
+        <input id="m-ws" type="text" placeholder="e.g. Acme Studio" required />
 
-        <button id="submit-btn" type="submit" class="cta primary">Launch Workspace & Send Email →</button>
+        <button type="submit" class="cta primary">Launch Workspace & Send Email →</button>
       </form>
 
       <div id="m-done-wrap" hidden>
         <div id="m-done" class="status-box"></div>
-        <button type="button" class="cta primary" onclick="closeModal()">Continue to Workspace →</button>
+        <div class="btn-stack">
+          <a id="gmail-link" href="#" target="_blank" rel="noopener" class="cta primary">Open Gmail to Send Confirmation ↗</a>
+          <button type="button" class="cta" onclick="closeModal()">Done & Close</button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. PASTE YOUR EMAILJS CREDENTIALS HERE (from emailjs.com dashboard)
-    // =========================================================================
-    const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
-    const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
-    const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
-
-    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-
     const state = { yearly: false, curr: "INR", sym: "₹", rate: 1, seats: 5, currentPlan: "Pro" };
 
     // Cursor spotlight
@@ -750,7 +733,6 @@ const EMAILJS_TEMPLATE_ID = "paste_your_template_id_here";
       const bg = document.getElementById("modal-bg");
       document.getElementById("m-form").hidden = false;
       document.getElementById("m-done-wrap").hidden = true;
-      document.getElementById("m-error").hidden = true;
       document.getElementById("m-title").textContent = `Planify ${plan}`;
 
       let monthly = 0;
@@ -779,53 +761,48 @@ const EMAILJS_TEMPLATE_ID = "paste_your_template_id_here";
       if (e.key === "Escape" && !document.getElementById("modal-bg").hidden) closeModal();
     });
 
-    document.getElementById("m-form").addEventListener("submit", async (e) => {
+    document.getElementById("m-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const email = document.getElementById("m-email").value.trim();
       const ws = document.getElementById("m-ws").value.trim();
       const planSummary = document.getElementById("m-plan").textContent;
+      const subSummary = document.getElementById("m-sub").textContent;
+      const taxSummary = document.getElementById("m-tax").textContent;
       const totalSummary = document.getElementById("m-total").textContent;
-      const btn = document.getElementById("submit-btn");
-      const errBox = document.getElementById("m-error");
 
-      errBox.hidden = true;
+      const subject = encodeURIComponent(`Planify ${state.currentPlan} Workspace Confirmation — ${ws}`);
+      const body = encodeURIComponent(
+        `Hi,\n\nYour Planify workspace is now active!\n\n` +
+        `Workspace Name: ${ws}\n` +
+        `Selected Plan: ${planSummary}\n` +
+        `Subtotal: ${subSummary}\n` +
+        `GST (18%): ${taxSummary}\n` +
+        `Due Today: ${totalSummary}\n\n` +
+        `Thank you for choosing Planify!`
+      );
 
-      if (EMAILJS_PUBLIC_KEY === "YOUR_PUBLIC_KEY") {
-        errBox.hidden = false;
-        errBox.textContent = "Please replace YOUR_PUBLIC_KEY, YOUR_SERVICE_ID, and YOUR_TEMPLATE_ID in the script tag with your EmailJS keys.";
-        return;
-      }
+      // Direct Gmail compose URL (sends from your own Gmail -> lands directly in Primary Inbox, never Spam)
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${subject}&body=${body}`;
 
-      btn.disabled = true;
-      btn.textContent = "Sending to Primary Inbox...";
+      document.getElementById("m-form").reset();
+      document.getElementById("m-form").hidden = true;
 
-      try {
-        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-          to_email: email,
-          workspace: ws,
-          plan: planSummary,
-          total: totalSummary
-        });
+      const doneWrap = document.getElementById("m-done-wrap");
+      const done = document.getElementById("m-done");
+      doneWrap.hidden = false;
+      done.innerHTML = `✓ <strong>Workspace "${ws}" is live!</strong><br>Your confirmation email is ready for <strong>${email}</strong>.`;
 
-        document.getElementById("m-form").reset();
-        document.getElementById("m-form").hidden = true;
+      const gmailLink = document.getElementById("gmail-link");
+      gmailLink.href = gmailUrl;
 
-        const doneWrap = document.getElementById("m-done-wrap");
-        const done = document.getElementById("m-done");
-        doneWrap.hidden = false;
-        done.innerHTML = `✓ <strong>Workspace "${ws}" is live!</strong><br>Confirmation email delivered directly to <strong>${email}</strong>.`;
+      // Activate workspace banner on page
+      document.getElementById("ws-banner").hidden = false;
+      document.getElementById("ws-banner-name").textContent = ws;
+      document.getElementById("ws-banner-plan").textContent = ` · ${planSummary}`;
+      document.getElementById("ws-banner-email").textContent = `Registered to ${email}`;
 
-        document.getElementById("ws-banner").hidden = false;
-        document.getElementById("ws-banner-name").textContent = ws;
-        document.getElementById("ws-banner-plan").textContent = ` · ${planSummary}`;
-        document.getElementById("ws-banner-email").textContent = `Registered to ${email}`;
-      } catch (err) {
-        errBox.hidden = false;
-        errBox.textContent = `Failed to send email: ${err?.text || "Check your EmailJS IDs and template variables ({{to_email}}, {{workspace}}, {{plan}}, {{total}})."}`;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Launch Workspace & Send Email →";
-      }
+      // Open pre-filled Gmail compose window immediately
+      window.open(gmailUrl, "_blank", "noopener");
     });
 
     updateUI();
