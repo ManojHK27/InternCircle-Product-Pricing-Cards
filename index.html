@@ -1,58 +1,323 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Planify | Pricing Plans</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planify | Pricing & Plans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="shell">
-  <nav class="nav"><a class="brand" href="#"><span>p.</span> planify</a><a href="#pricing">Explore plans ↗</a></nav>
-  <header class="hero">
-    <p class="eyebrow">✦ PRICING THAT SCALES WITH YOU</p>
-    <h1>Choose a plan.<br><em>Build something great.</em></h1>
-    <p class="intro">Simple, transparent pricing for teams and individuals at every stage.</p>
-    <div class="billing">
-      <span id="monthly-label" class="chosen">Monthly</span>
-      <button id="billing-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Switch to yearly billing"><i></i></button>
-      <span id="yearly-label">Yearly</span><b>SAVE 20%</b>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <main class="shell">
+    <!-- Navigation -->
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#">
+        <span class="brand-mark">p.</span>
+        <span>planify</span>
+      </a>
+      <div class="nav-links">
+        <a href="#pricing">Plans</a>
+        <a href="#compare">Compare</a>
+        <a href="#faq">FAQ</a>
+        <button type="button" class="nav-cta" data-open-modal="Pro">Start Free Trial</button>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <p class="eyebrow">✦ PRICING THAT SCALES WITH YOUR AMBITION</p>
+      <h1>Choose a plan.<br><em>Build something great.</em></h1>
+      <p class="intro">Simple, transparent pricing for solo builders, growing teams, and scaling organizations.</p>
+
+      <!-- Controls Bar: Billing Switch + Currency Switch -->
+      <div class="controls-bar">
+        <div class="billing" role="group" aria-label="Billing frequency">
+          <span id="monthly-label" class="chosen">Monthly</span>
+          <button id="billing-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Switch to yearly billing">
+            <i></i>
+          </button>
+          <span id="yearly-label">Yearly</span>
+          <span class="save-badge">SAVE 20%</span>
+        </div>
+
+        <div class="currency-selector" role="group" aria-label="Currency selector">
+          <button type="button" class="curr-btn active" data-currency="INR" data-symbol="₹" data-rate="1">INR (₹)</button>
+          <button type="button" class="curr-btn" data-currency="USD" data-symbol="$" data-rate="0.012">USD ($)</button>
+        </div>
+      </div>
+
+      <!-- Interactive Team Size Estimator -->
+      <div class="seat-estimator">
+        <div class="seat-header">
+          <label for="seat-slider">Estimate Business team size: <strong id="seat-count-display">5 seats</strong></label>
+          <span id="volume-discount-badge" class="discount-pill hidden">10% Team Volume Discount Applied</span>
+        </div>
+        <input id="seat-slider" type="range" min="1" max="50" value="5" aria-label="Number of team seats">
+        <div class="seat-ticks">
+          <span>1 seat</span>
+          <span>15 seats</span>
+          <span>30 seats</span>
+          <span>50+ seats</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Pricing Cards -->
+    <section id="pricing" class="cards" aria-label="Pricing tiers">
+      <!-- Starter -->
+      <article class="card" data-plan="Starter">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="icon starter">✳</div>
+        <small>FOR GETTING STARTED</small>
+        <h2>Starter</h2>
+        <p class="desc">The essentials to organize your work and find your daily flow.</p>
+
+        <div class="price">
+          <sup class="currency-symbol">₹</sup>
+          <strong class="price-value" data-monthly="0" data-yearly="0">0</strong>
+          <span>/ month</span>
+        </div>
+        <p class="billing-note">Free forever · No credit card required</p>
+
+        <button type="button" class="button light" data-open-modal="Starter">
+          Get started <b>→</b>
+        </button>
+
+        <hr>
+        <small>WHAT'S INCLUDED</small>
+        <ul>
+          <li>✓ Up to 3 active projects</li>
+          <li>✓ Kanban & list task views</li>
+          <li>✓ 1 GB encrypted cloud storage</li>
+          <li>✓ Community forum support</li>
+        </ul>
+      </article>
+
+      <!-- Pro -->
+      <article class="card featured" data-plan="Pro">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="ribbon blue">MOST POPULAR</div>
+        <div class="icon pro">✦</div>
+        <small>FOR BUILDING MOMENTUM</small>
+        <h2>Pro</h2>
+        <p class="desc">More power, automation, and analytics to turn ideas into shipped results.</p>
+
+        <div class="price">
+          <sup class="currency-symbol">₹</sup>
+          <strong class="price-value" data-monthly="499" data-yearly="399">499</strong>
+          <span>/ month</span>
+        </div>
+        <p class="billing-note dynamic-note">Billed monthly</p>
+
+        <button type="button" class="button dark" data-open-modal="Pro">
+          Start 14-day free trial <b>→</b>
+        </button>
+
+        <hr>
+        <small>EVERYTHING IN STARTER, PLUS</small>
+        <ul>
+          <li>✓ Unlimited projects & roadmaps</li>
+          <li>✓ Real-time velocity analytics</li>
+          <li>✓ 50 GB encrypted storage</li>
+          <li>✓ Priority 4-hour email support</li>
+          <li>✓ Guest collaborators (up to 5)</li>
+        </ul>
+      </article>
+
+      <!-- Business -->
+      <article class="card" data-plan="Business">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="ribbon purple">SCALES WITH SEATS</div>
+        <div class="icon business">⌘</div>
+        <small>FOR TEAMS THAT GO FURTHER</small>
+        <h2>Business</h2>
+        <p class="desc">Enterprise-grade controls to align people, permissions, and progress.</p>
+
+        <div class="price">
+          <sup class="currency-symbol">₹</sup>
+          <strong id="business-price" class="price-value" data-monthly="999" data-yearly="799" data-per-seat="true">999</strong>
+          <span id="business-unit">/ mo (5 seats)</span>
+        </div>
+        <p class="billing-note dynamic-note" id="business-note">Billed monthly · ₹200/seat</p>
+
+        <button type="button" class="button light" data-open-modal="Business">
+          Choose Business <b>→</b>
+        </button>
+
+        <hr>
+        <small>EVERYTHING IN PRO, PLUS</small>
+        <ul>
+          <li>✓ <span id="dynamic-seat-feature">5 full workspace seats</span></li>
+          <li>✓ Granular RBAC & SSO (SAML 2.0)</li>
+          <li>✓ <span id="dynamic-storage-feature">500 GB</span> dedicated storage</li>
+          <li>✓ Dedicated Slack & phone manager</li>
+          <li>✓ Custom automated workflows</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Assurance Strip -->
+    <aside class="assurance">
+      <span>✓</span>
+      <p><strong>100% Risk-Free Guarantee:</strong> SOC 2 Type II certified cloud, 99.98% uptime SLA, and instant prorated plan switching anytime.</p>
+    </aside>
+
+    <!-- Interactive Feature Comparison Section -->
+    <section id="compare" class="compare-section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">DEEP DIVE</p>
+          <h2>Compare plan capabilities</h2>
+        </div>
+        <div class="filter-pills" role="tablist" aria-label="Filter comparison features">
+          <button type="button" class="pill active" data-filter="all">All Features</button>
+          <button type="button" class="pill" data-filter="core">Core</button>
+          <button type="button" class="pill" data-filter="collab">Collaboration</button>
+          <button type="button" class="pill" data-filter="security">Security</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Starter</th>
+              <th class="col-featured">Pro</th>
+              <th>Business</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="core">
+              <td>Active Projects</td>
+              <td>Up to 3</td>
+              <td class="col-featured">Unlimited</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr data-cat="core">
+              <td>Cloud Storage</td>
+              <td>1 GB</td>
+              <td class="col-featured">50 GB</td>
+              <td>100 GB / seat</td>
+            </tr>
+            <tr data-cat="core">
+              <td>Workflow Automations</td>
+              <td>50 runs / mo</td>
+              <td class="col-featured">2,500 runs / mo</td>
+              <td>Unlimited</td>
+            </tr>
+            <tr data-cat="collab">
+              <td>Team Collaboration & Mentions</td>
+              <td>—</td>
+              <td class="col-featured">✓ (Up to 5 guests)</td>
+              <td>✓ (Unlimited seats)</td>
+            </tr>
+            <tr data-cat="collab">
+              <td>Shared Team Dashboards</td>
+              <td>—</td>
+              <td class="col-featured">✓</td>
+              <td>✓ + Custom SQL reports</td>
+            </tr>
+            <tr data-cat="security">
+              <td>Two-Factor Authentication (2FA)</td>
+              <td>✓</td>
+              <td class="col-featured">✓</td>
+              <td>✓ (Enforced)</td>
+            </tr>
+            <tr data-cat="security">
+              <td>SAML 2.0 Single Sign-On & Audit Logs</td>
+              <td>—</td>
+              <td class="col-featured">—</td>
+              <td>✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="faq-section">
+      <div class="section-head centered">
+        <p class="eyebrow">GOT QUESTIONS?</p>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Can I switch between Monthly and Yearly billing later?</summary>
+          <p>Yes. You can switch to annual billing at any time from your workspace settings. We automatically credit your unused monthly balance toward your annual invoice.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What happens when my 14-day Pro trial ends?</summary>
+          <p>No credit card is charged upfront. At the end of 14 days, you can enter payment details to keep Pro features, or your workspace seamlessly downgrades to the free Starter plan with all your data intact.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does seat-based pricing work on the Business plan?</summary>
+          <p>You only pay for active workspace members. Teams of 10+ seats automatically unlock a 10% volume discount, and teams of 25+ seats receive a 20% volume discount.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <span>© 2026 Planify Technologies Inc. Make progress, together.</span>
+      <span>Thoughtful tools for meaningful work.</span>
+    </footer>
+  </main>
+
+  <!-- Interactive Checkout / Plan Modal -->
+  <div id="plan-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="close-modal" aria-label="Close modal">✕</button>
+      <p class="eyebrow" id="modal-eyebrow">SELECTED PLAN</p>
+      <h3 id="modal-title">Start your Pro 14-day trial</h3>
+      <p class="modal-subtitle" id="modal-subtitle">Full access to unlimited projects & analytics. Cancel anytime in one click.</p>
+
+      <div class="order-box">
+        <div class="order-row">
+          <span id="summary-plan-name">Planify Pro (Monthly)</span>
+          <strong id="summary-subtotal">₹499</strong>
+        </div>
+        <div class="order-row muted" id="summary-discount-row" hidden>
+          <span>Annual / Volume Savings</span>
+          <span class="text-green" id="summary-savings">-₹1,200</span>
+        </div>
+        <div class="order-row muted">
+          <span>Estimated GST (18%)</span>
+          <span id="summary-tax">₹90</span>
+        </div>
+        <hr>
+        <div class="order-row total">
+          <span>Due Today</span>
+          <strong id="summary-total">₹0 (14-day free trial)</strong>
+        </div>
+      </div>
+
+      <form id="checkout-form" class="checkout-form">
+        <label for="work-email">Work Email</label>
+        <input id="work-email" type="email" placeholder="you@company.com" required>
+
+        <label for="workspace-name">Workspace Name</label>
+        <input id="workspace-name" type="text" placeholder="e.g. Acme Studio" required>
+
+        <button type="submit" class="button dark full-btn" id="confirm-plan-btn">
+          Confirm & Launch Workspace <b>→</b>
+        </button>
+      </form>
+
+      <div id="checkout-success" class="success-state" hidden>
+        <div class="success-icon">✓</div>
+        <h4>Workspace Ready!</h4>
+        <p id="success-msg">We've sent a magic login link to your inbox.</p>
+        <button type="button" class="button light full-btn" id="done-modal-btn">Back to pricing</button>
+      </div>
     </div>
-  </header>
-  <section id="pricing" class="cards">
-    <article class="card">
-      <div class="icon starter">✳</div><small>FOR GETTING STARTED</small><h2>Starter</h2>
-      <p class="desc">The essentials to organize your work and find your flow.</p>
-      <div class="price"><sup>₹</sup><strong data-monthly="0" data-yearly="0">0</strong><span>/ month</span></div>
-      <p class="billing-note">Free forever</p>
-      <a class="button light" href="mailto:hello@example.com?subject=Starter%20Plan">Get started <b>→</b></a>
-      <hr><small>WHAT'S INCLUDED</small>
-      <ul><li>✓ Up to 3 projects</li><li>✓ Basic task management</li><li>✓ 1 GB secure storage</li><li>✓ Community support</li></ul>
-    </article>
-    <article class="card featured">
-      <div class="ribbon blue">MOST POPULAR</div>
-      <div class="icon pro">✦</div><small>FOR BUILDING MOMENTUM</small><h2>Pro</h2>
-      <p class="desc">More power and flexibility to turn ambitious ideas into results.</p>
-      <div class="price"><sup>₹</sup><strong data-monthly="499" data-yearly="399">499</strong><span>/ month</span></div>
-      <p class="billing-note dynamic-note">Billed monthly</p>
-      <a class="button dark" href="mailto:hello@example.com?subject=Pro%20Plan">Start 14-day trial <b>→</b></a>
-      <hr><small>EVERYTHING IN STARTER, PLUS</small>
-      <ul><li>✓ Unlimited projects</li><li>✓ Advanced analytics</li><li>✓ 50 GB secure storage</li><li>✓ Priority email support</li><li>✓ Team collaboration</li></ul>
-    </article>
-    <article class="card">
-      <div class="ribbon purple">BEST VALUE</div>
-      <div class="icon business">⌘</div><small>FOR TEAMS THAT GO FURTHER</small><h2>Business</h2>
-      <p class="desc">Advanced tools to bring your people, projects and progress together.</p>
-      <div class="price"><sup>₹</sup><strong data-monthly="999" data-yearly="799">999</strong><span>/ month</span></div>
-      <p class="billing-note dynamic-note">Billed monthly</p>
-      <a class="button light" href="mailto:hello@example.com?subject=Business%20Plan">Choose Business <b>→</b></a>
-      <hr><small>EVERYTHING IN PRO, PLUS</small>
-      <ul><li>✓ Unlimited team members</li><li>✓ Advanced permissions</li><li>✓ 500 GB secure storage</li><li>✓ Dedicated support</li><li>✓ Custom team workflows</li></ul>
-    </article>
-  </section>
-  <aside class="assurance"><span>✓</span><p><strong>All plans include</strong> secure cloud access, regular updates and the freedom to upgrade whenever you're ready.</p></aside>
-  <footer>© 2026 Planify. Make progress, together. <span>Thoughtful tools for meaningful work.</span></footer>
-</main>
-<script src="script.js"></script>
-</body></html>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
