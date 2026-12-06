@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- EmailJS Browser SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -106,7 +108,7 @@
       cursor: pointer;
     }
 
-    /* Active Workspace Banner (Appears after checkout!) */
+    /* Live Workspace Banner */
     .workspace-banner {
       display: flex;
       justify-content: space-between;
@@ -442,7 +444,7 @@
       margin-bottom: 5px;
     }
 
-    .modal input, .modal textarea {
+    .modal input {
       width: 100%;
       margin-bottom: 12px;
       padding: 11px 13px;
@@ -455,11 +457,9 @@
       outline: none;
     }
 
-    .modal input:focus, .modal textarea:focus {
-      border-color: var(--blue);
-    }
+    .modal input:focus { border-color: var(--blue); }
 
-    /* FIX: Prevent browser white autofill box */
+    /* Keep dark theme when browser autofills email */
     .modal input:-webkit-autofill,
     .modal input:-webkit-autofill:hover,
     .modal input:-webkit-autofill:focus {
@@ -476,6 +476,16 @@
       color: #6ee7b7;
       font-size: 13px;
       line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .error-box {
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-size: 12px;
       margin-bottom: 12px;
     }
 
@@ -497,7 +507,7 @@
       </div>
     </nav>
 
-    <!-- Live Active Workspace Status Bar -->
+    <!-- Active Workspace Banner -->
     <div id="ws-banner" class="workspace-banner" hidden>
       <div>
         <span class="ws-badge">ACTIVE WORKSPACE</span>
@@ -631,11 +641,13 @@
         <div class="s-row"><span>Due Today</span><span id="m-total">₹0 today (14-day trial)</span></div>
       </div>
 
+      <div id="m-error" class="error-box" hidden></div>
+
       <form id="m-form">
         <label for="m-email">Your Email Address</label>
-        <input id="m-email" name="email" type="email" placeholder="you@gmail.com" required />
+        <input id="m-email" name="to_email" type="email" placeholder="you@gmail.com" required />
 
-        <label for="m-ws">Workspace Name / Message</label>
+        <label for="m-ws">Workspace Name</label>
         <input id="m-ws" name="workspace" type="text" placeholder="e.g. Acme Studio" required />
 
         <button id="submit-btn" type="submit" class="cta primary">Launch Workspace & Send Email →</button>
@@ -649,12 +661,18 @@
   </div>
 
   <script>
-    // OPTIONAL: Paste your Formspree endpoint (e.g. "https://formspree.io/f/xxxxxxx") to send silently in background.
-    // If left empty "", it automatically uses FormSubmit / mailto so the email actually reaches your inbox!
-    const FORMSPREE_URL = "";
+    // =========================================================================
+    // 1. PASTE YOUR EMAILJS CREDENTIALS HERE (from emailjs.com dashboard)
+    // =========================================================================
+    const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
+    const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
+    const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
     const state = { yearly: false, curr: "INR", sym: "₹", rate: 1, seats: 5, currentPlan: "Pro" };
 
+    // Cursor spotlight
     const aura = document.getElementById("cursor-aura");
     window.addEventListener("mousemove", (e) => {
       aura.style.left = e.clientX + "px";
@@ -728,6 +746,7 @@
       const bg = document.getElementById("modal-bg");
       document.getElementById("m-form").hidden = false;
       document.getElementById("m-done-wrap").hidden = true;
+      document.getElementById("m-error").hidden = true;
       document.getElementById("m-title").textContent = `Planify ${plan}`;
 
       let monthly = 0;
@@ -752,6 +771,10 @@
       document.getElementById("modal-bg").hidden = true;
     }
 
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !document.getElementById("modal-bg").hidden) closeModal();
+    });
+
     document.getElementById("m-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("m-email").value.trim();
@@ -759,59 +782,46 @@
       const planSummary = document.getElementById("m-plan").textContent;
       const totalSummary = document.getElementById("m-total").textContent;
       const btn = document.getElementById("submit-btn");
+      const errBox = document.getElementById("m-error");
 
-      btn.disabled = true;
-      btn.textContent = "Sending & Launching...";
+      errBox.hidden = true;
 
-      const payload = {
-        email: email,
-        workspace: ws,
-        plan: planSummary,
-        total: totalSummary,
-        message: `New Planify Workspace: ${ws} | Plan: ${planSummary} | Total: ${totalSummary}`
-      };
-
-      try {
-        if (FORMSPREE_URL) {
-          await fetch(FORMSPREE_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify(payload)
-          });
-        } else {
-          // Sends directly via FormSubmit AJAX to the entered email address
-          await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(email)}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({
-              _subject: `Planify ${state.currentPlan} Workspace Confirmation — ${ws}`,
-              Workspace: ws,
-              Plan: planSummary,
-              Billing_Total: totalSummary,
-              Customer_Email: email
-            })
-          });
-        }
-      } catch (err) {
-        console.warn("AJAX fallback:", err);
+      if (EMAILJS_PUBLIC_KEY === "YOUR_PUBLIC_KEY") {
+        errBox.hidden = false;
+        errBox.textContent = "Please replace YOUR_PUBLIC_KEY, YOUR_SERVICE_ID, and YOUR_TEMPLATE_ID in the script tag with your EmailJS keys.";
+        return;
       }
 
-      // Reset form & update UI so it never stays stuck
-      btn.disabled = false;
-      btn.textContent = "Launch Workspace & Send Email →";
-      document.getElementById("m-form").reset();
-      document.getElementById("m-form").hidden = true;
+      btn.disabled = true;
+      btn.textContent = "Sending to Primary Inbox...";
 
-      const doneWrap = document.getElementById("m-done-wrap");
-      const done = document.getElementById("m-done");
-      doneWrap.hidden = false;
-      done.innerHTML = `✓ <strong>Workspace "${ws}" is live!</strong><br>Confirmation sent to <strong>${email}</strong>.<br><small style="opacity:0.85">(First-time FormSubmit users: check Spam/Inbox once to click "Activate Form".)</small>`;
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          to_email: email,
+          workspace: ws,
+          plan: planSummary,
+          total: totalSummary
+        });
 
-      // Show active workspace banner on main page
-      document.getElementById("ws-banner").hidden = false;
-      document.getElementById("ws-banner-name").textContent = ws;
-      document.getElementById("ws-banner-plan").textContent = ` · ${planSummary}`;
-      document.getElementById("ws-banner-email").textContent = `Registered to ${email}`;
+        document.getElementById("m-form").reset();
+        document.getElementById("m-form").hidden = true;
+
+        const doneWrap = document.getElementById("m-done-wrap");
+        const done = document.getElementById("m-done");
+        doneWrap.hidden = false;
+        done.innerHTML = `✓ <strong>Workspace "${ws}" is live!</strong><br>Confirmation email delivered directly to <strong>${email}</strong>.`;
+
+        document.getElementById("ws-banner").hidden = false;
+        document.getElementById("ws-banner-name").textContent = ws;
+        document.getElementById("ws-banner-plan").textContent = ` · ${planSummary}`;
+        document.getElementById("ws-banner-email").textContent = `Registered to ${email}`;
+      } catch (err) {
+        errBox.hidden = false;
+        errBox.textContent = `Failed to send email: ${err?.text || "Check your EmailJS IDs and template variables ({{to_email}}, {{workspace}}, {{plan}}, {{total}})."}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Launch Workspace & Send Email →";
+      }
     });
 
     updateUI();
