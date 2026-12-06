@@ -1,323 +1,745 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Planify | Pricing & Plans</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planify — Enterprise & Team Pricing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #161f33;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hi: rgba(96, 165, 250, 0.5);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --cyan: #06b6d4;
+      --purple: #8b5cf6;
+      --green: #10b981;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.16), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.14), transparent 35%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Interactive Custom Cursor Spotlight */
+    #cursor-aura {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.12), transparent 65%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      transition: opacity 0.2s;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(1140px, calc(100% - 40px));
+      margin: auto;
+      padding: 24px 0 60px;
+    }
+
+    /* Navbar */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 800 20px "Manrope", sans-serif;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-right a { color: inherit; text-decoration: none; }
+    .nav-right a:hover { color: #fff; }
+
+    .btn-sm {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hi);
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+      font: 700 12px "DM Sans", sans-serif;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 58px 0 36px;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      background: rgba(59, 130, 246, 0.1);
+      color: #60a5fa;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+    }
+
+    h1 {
+      margin: 18px 0 14px;
+      font: 800 clamp(36px, 5vw, 58px)/1.1 "Manrope", sans-serif;
+      letter-spacing: -2px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, #60a5fa, #22d3ee, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 540px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* Control Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .toggle-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 16px;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .toggle-box .active-lbl { color: #fff; }
+
+    .switch {
+      width: 44px;
+      height: 24px;
+      padding: 3px;
+      border: 0;
+      border-radius: 99px;
+      background: #334155;
+      cursor: pointer;
+      transition: background 0.25s;
+    }
+
+    .switch i {
+      display: block;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.25s;
+    }
+
+    .switch[aria-checked="true"] { background: var(--blue); }
+    .switch[aria-checked="true"] i { transform: translateX(20px); }
+
+    .discount-tag {
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .curr-group {
+      display: inline-flex;
+      padding: 4px;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      background: var(--surface);
+    }
+
+    .curr-btn {
+      padding: 6px 13px;
+      border: 0;
+      border-radius: 99px;
+      background: transparent;
+      color: var(--muted);
+      font: 700 12px "DM Sans", sans-serif;
+      cursor: pointer;
+    }
+
+    .curr-btn.active {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* Seat Slider */
+    .slider-panel {
+      max-width: 520px;
+      margin: 22px auto 0;
+      padding: 16px 22px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(17, 24, 39, 0.8);
+      text-align: left;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .slider-top strong { color: #fff; }
+
+    #vol-badge {
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(139, 92, 246, 0.2);
+      color: #c4b5fd;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    /* Pricing Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 30px 26px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-hi);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .card.featured {
+      border: 1.5px solid var(--blue);
+      box-shadow: 0 20px 50px rgba(59, 130, 246, 0.18);
+    }
+
+    .ribbon {
+      position: absolute;
+      top: 18px;
+      right: -34px;
+      width: 130px;
+      padding: 6px 0;
+      transform: rotate(38deg);
+      text-align: center;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .ribbon.purple { background: var(--purple); }
+
+    .tier-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: #60a5fa;
+    }
+
+    .card h2 {
+      margin: 6px 0 8px;
+      font: 800 26px "Manrope", sans-serif;
+    }
+
+    .card-desc {
+      min-height: 42px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .price-row sup { font-size: 20px; font-weight: 700; color: var(--muted); }
+    .price-row strong { font: 800 42px "Manrope", sans-serif; letter-spacing: -1.5px; }
+    .price-row span { font-size: 12px; color: var(--muted); }
+
+    .bill-sub {
+      margin: 4px 0 18px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .cta {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font: 700 13px "DM Sans", sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cta:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .cta.primary {
+      border: 0;
+      background: linear-gradient(135deg, var(--blue), #2563eb);
+      box-shadow: 0 8px 22px rgba(59, 130, 246, 0.35);
+    }
+
+    .cta.primary:hover { filter: brightness(1.1); }
+
+    hr {
+      border: 0;
+      height: 1px;
+      background: var(--border);
+      margin: 22px 0 16px;
+    }
+
+    ul {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    ul li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    /* Comparison Table */
+    .section { margin-top: 64px; }
+    .section h3 { font: 800 26px "Manrope", sans-serif; margin-bottom: 16px; }
+
+    .table-box {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th { background: rgba(255, 255, 255, 0.03); font-family: "Manrope", sans-serif; }
+    td { color: var(--muted); }
+    td:first-child { color: #fff; font-weight: 600; }
+    .hi-col { background: rgba(59, 130, 246, 0.07); color: #fff; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+    }
+    .modal-bg[hidden] { display: none; }
+
+    .modal {
+      width: min(430px, 100%);
+      padding: 28px;
+      border: 1px solid var(--border-hi);
+      border-radius: 22px;
+      background: var(--surface);
+      position: relative;
+    }
+
+    .close-x {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .summary-card {
+      margin: 16px 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .s-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .s-row:last-child { margin-bottom: 0; font-weight: 800; color: #fff; padding-top: 8px; border-top: 1px solid var(--border); }
+
+    .modal input {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #fff;
+      font-family: inherit;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; max-width: 450px; margin: 24px auto 0; }
+    }
+  </style>
 </head>
 <body>
-  <div class="bg-orb orb-1" aria-hidden="true"></div>
-  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div id="cursor-aura"></div>
 
   <main class="shell">
-    <!-- Navigation -->
-    <nav class="nav" aria-label="Primary">
-      <a class="brand" href="#">
-        <span class="brand-mark">p.</span>
-        <span>planify</span>
-      </a>
-      <div class="nav-links">
+    <nav class="nav">
+      <a class="brand" href="#"><span class="brand-icon">p.</span> planify</a>
+      <div class="nav-right">
         <a href="#pricing">Plans</a>
         <a href="#compare">Compare</a>
-        <a href="#faq">FAQ</a>
-        <button type="button" class="nav-cta" data-open-modal="Pro">Start Free Trial</button>
+        <button class="btn-sm" onclick="openModal('Pro')">Start Free Trial</button>
       </div>
     </nav>
 
-    <!-- Hero -->
     <header class="hero">
-      <p class="eyebrow">✦ PRICING THAT SCALES WITH YOUR AMBITION</p>
-      <h1>Choose a plan.<br><em>Build something great.</em></h1>
-      <p class="intro">Simple, transparent pricing for solo builders, growing teams, and scaling organizations.</p>
+      <span class="pill-tag">✦ NEXT-GEN WORKSPACE PRICING</span>
+      <h1>Choose a plan.<br /><span>Build something great.</span></h1>
+      <p>Switch billing cycles, convert currencies in real time, or slide your team size to calculate live volume discounts.</p>
 
-      <!-- Controls Bar: Billing Switch + Currency Switch -->
-      <div class="controls-bar">
-        <div class="billing" role="group" aria-label="Billing frequency">
-          <span id="monthly-label" class="chosen">Monthly</span>
-          <button id="billing-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Switch to yearly billing">
-            <i></i>
-          </button>
-          <span id="yearly-label">Yearly</span>
-          <span class="save-badge">SAVE 20%</span>
+      <div class="controls">
+        <div class="toggle-box">
+          <span id="lbl-m" class="active-lbl">Monthly</span>
+          <button id="bill-btn" class="switch" type="button" role="switch" aria-checked="false"><i></i></button>
+          <span id="lbl-y">Yearly</span>
+          <span class="discount-tag">SAVE 20%</span>
         </div>
 
-        <div class="currency-selector" role="group" aria-label="Currency selector">
-          <button type="button" class="curr-btn active" data-currency="INR" data-symbol="₹" data-rate="1">INR (₹)</button>
-          <button type="button" class="curr-btn" data-currency="USD" data-symbol="$" data-rate="0.012">USD ($)</button>
+        <div class="curr-group">
+          <button class="curr-btn active" data-curr="INR" data-sym="₹" data-rate="1">INR (₹)</button>
+          <button class="curr-btn" data-curr="USD" data-sym="$" data-rate="0.012">USD ($)</button>
         </div>
       </div>
 
-      <!-- Interactive Team Size Estimator -->
-      <div class="seat-estimator">
-        <div class="seat-header">
-          <label for="seat-slider">Estimate Business team size: <strong id="seat-count-display">5 seats</strong></label>
-          <span id="volume-discount-badge" class="discount-pill hidden">10% Team Volume Discount Applied</span>
+      <div class="slider-panel">
+        <div class="slider-top">
+          <span>Business Team Size: <strong id="seat-txt">5 seats</strong></span>
+          <span id="vol-badge" hidden>10% Volume Discount</span>
         </div>
-        <input id="seat-slider" type="range" min="1" max="50" value="5" aria-label="Number of team seats">
-        <div class="seat-ticks">
-          <span>1 seat</span>
-          <span>15 seats</span>
-          <span>30 seats</span>
-          <span>50+ seats</span>
-        </div>
+        <input id="seat-range" type="range" min="1" max="50" value="5" />
       </div>
     </header>
 
-    <!-- Pricing Cards -->
-    <section id="pricing" class="cards" aria-label="Pricing tiers">
+    <section id="pricing" class="grid">
       <!-- Starter -->
-      <article class="card" data-plan="Starter">
-        <div class="card-glow" aria-hidden="true"></div>
-        <div class="icon starter">✳</div>
-        <small>FOR GETTING STARTED</small>
+      <article class="card">
+        <span class="tier-label">FOR SOLO BUILDERS</span>
         <h2>Starter</h2>
-        <p class="desc">The essentials to organize your work and find your daily flow.</p>
-
-        <div class="price">
-          <sup class="currency-symbol">₹</sup>
-          <strong class="price-value" data-monthly="0" data-yearly="0">0</strong>
-          <span>/ month</span>
+        <p class="card-desc">The essentials to organize tasks and build daily momentum.</p>
+        <div class="price-row">
+          <sup class="sym">₹</sup><strong class="val" data-m="0" data-y="0">0</strong><span>/ month</span>
         </div>
-        <p class="billing-note">Free forever · No credit card required</p>
-
-        <button type="button" class="button light" data-open-modal="Starter">
-          Get started <b>→</b>
-        </button>
-
-        <hr>
-        <small>WHAT'S INCLUDED</small>
+        <p class="bill-sub">Free forever · No card required</p>
+        <button class="cta" onclick="openModal('Starter')">Get started →</button>
+        <hr />
         <ul>
-          <li>✓ Up to 3 active projects</li>
-          <li>✓ Kanban & list task views</li>
-          <li>✓ 1 GB encrypted cloud storage</li>
-          <li>✓ Community forum support</li>
+          <li>Up to 3 active projects</li>
+          <li>Kanban & list views</li>
+          <li>1 GB encrypted storage</li>
+          <li>Community support</li>
         </ul>
       </article>
 
       <!-- Pro -->
-      <article class="card featured" data-plan="Pro">
-        <div class="card-glow" aria-hidden="true"></div>
-        <div class="ribbon blue">MOST POPULAR</div>
-        <div class="icon pro">✦</div>
-        <small>FOR BUILDING MOMENTUM</small>
+      <article class="card featured">
+        <div class="ribbon">MOST POPULAR</div>
+        <span class="tier-label">FOR GROWING TEAMS</span>
         <h2>Pro</h2>
-        <p class="desc">More power, automation, and analytics to turn ideas into shipped results.</p>
-
-        <div class="price">
-          <sup class="currency-symbol">₹</sup>
-          <strong class="price-value" data-monthly="499" data-yearly="399">499</strong>
-          <span>/ month</span>
+        <p class="card-desc">Unlimited projects, velocity analytics, and workflow automation.</p>
+        <div class="price-row">
+          <sup class="sym">₹</sup><strong class="val" data-m="499" data-y="399">499</strong><span>/ month</span>
         </div>
-        <p class="billing-note dynamic-note">Billed monthly</p>
-
-        <button type="button" class="button dark" data-open-modal="Pro">
-          Start 14-day free trial <b>→</b>
-        </button>
-
-        <hr>
-        <small>EVERYTHING IN STARTER, PLUS</small>
+        <p class="bill-sub dyn-note">Billed monthly</p>
+        <button class="cta primary" onclick="openModal('Pro')">Start 14-day free trial →</button>
+        <hr />
         <ul>
-          <li>✓ Unlimited projects & roadmaps</li>
-          <li>✓ Real-time velocity analytics</li>
-          <li>✓ 50 GB encrypted storage</li>
-          <li>✓ Priority 4-hour email support</li>
-          <li>✓ Guest collaborators (up to 5)</li>
+          <li>Unlimited projects & roadmaps</li>
+          <li>Real-time sprint analytics</li>
+          <li>50 GB encrypted storage</li>
+          <li>Priority 4-hour email support</li>
+          <li>Up to 5 guest collaborators</li>
         </ul>
       </article>
 
       <!-- Business -->
-      <article class="card" data-plan="Business">
-        <div class="card-glow" aria-hidden="true"></div>
+      <article class="card">
         <div class="ribbon purple">SCALES WITH SEATS</div>
-        <div class="icon business">⌘</div>
-        <small>FOR TEAMS THAT GO FURTHER</small>
+        <span class="tier-label">FOR ORGANIZATIONS</span>
         <h2>Business</h2>
-        <p class="desc">Enterprise-grade controls to align people, permissions, and progress.</p>
-
-        <div class="price">
-          <sup class="currency-symbol">₹</sup>
-          <strong id="business-price" class="price-value" data-monthly="999" data-yearly="799" data-per-seat="true">999</strong>
-          <span id="business-unit">/ mo (5 seats)</span>
+        <p class="card-desc">Enterprise security, SAML SSO, and dedicated account onboarding.</p>
+        <div class="price-row">
+          <sup class="sym">₹</sup><strong id="biz-price">1,000</strong><span id="biz-unit">/ mo (5 seats)</span>
         </div>
-        <p class="billing-note dynamic-note" id="business-note">Billed monthly · ₹200/seat</p>
-
-        <button type="button" class="button light" data-open-modal="Business">
-          Choose Business <b>→</b>
-        </button>
-
-        <hr>
-        <small>EVERYTHING IN PRO, PLUS</small>
+        <p class="bill-sub" id="biz-note">Billed monthly · ₹200/seat</p>
+        <button class="cta" onclick="openModal('Business')">Choose Business →</button>
+        <hr />
         <ul>
-          <li>✓ <span id="dynamic-seat-feature">5 full workspace seats</span></li>
-          <li>✓ Granular RBAC & SSO (SAML 2.0)</li>
-          <li>✓ <span id="dynamic-storage-feature">500 GB</span> dedicated storage</li>
-          <li>✓ Dedicated Slack & phone manager</li>
-          <li>✓ Custom automated workflows</li>
+          <li id="biz-seats-li">5 full workspace seats</li>
+          <li>Granular RBAC & SAML 2.0 SSO</li>
+          <li id="biz-storage-li">500 GB dedicated storage</li>
+          <li>Dedicated Slack support channel</li>
+          <li>Custom automated workflows</li>
         </ul>
       </article>
     </section>
 
-    <!-- Assurance Strip -->
-    <aside class="assurance">
-      <span>✓</span>
-      <p><strong>100% Risk-Free Guarantee:</strong> SOC 2 Type II certified cloud, 99.98% uptime SLA, and instant prorated plan switching anytime.</p>
-    </aside>
-
-    <!-- Interactive Feature Comparison Section -->
-    <section id="compare" class="compare-section">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">DEEP DIVE</p>
-          <h2>Compare plan capabilities</h2>
-        </div>
-        <div class="filter-pills" role="tablist" aria-label="Filter comparison features">
-          <button type="button" class="pill active" data-filter="all">All Features</button>
-          <button type="button" class="pill" data-filter="core">Core</button>
-          <button type="button" class="pill" data-filter="collab">Collaboration</button>
-          <button type="button" class="pill" data-filter="security">Security</button>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table class="compare-table">
+    <section id="compare" class="section">
+      <h3>Feature Comparison</h3>
+      <div class="table-box">
+        <table>
           <thead>
             <tr>
-              <th>Feature</th>
+              <th>Capability</th>
               <th>Starter</th>
-              <th class="col-featured">Pro</th>
+              <th class="hi-col">Pro</th>
               <th>Business</th>
             </tr>
           </thead>
           <tbody>
-            <tr data-cat="core">
-              <td>Active Projects</td>
-              <td>Up to 3</td>
-              <td class="col-featured">Unlimited</td>
-              <td>Unlimited</td>
-            </tr>
-            <tr data-cat="core">
-              <td>Cloud Storage</td>
-              <td>1 GB</td>
-              <td class="col-featured">50 GB</td>
-              <td>100 GB / seat</td>
-            </tr>
-            <tr data-cat="core">
-              <td>Workflow Automations</td>
-              <td>50 runs / mo</td>
-              <td class="col-featured">2,500 runs / mo</td>
-              <td>Unlimited</td>
-            </tr>
-            <tr data-cat="collab">
-              <td>Team Collaboration & Mentions</td>
-              <td>—</td>
-              <td class="col-featured">✓ (Up to 5 guests)</td>
-              <td>✓ (Unlimited seats)</td>
-            </tr>
-            <tr data-cat="collab">
-              <td>Shared Team Dashboards</td>
-              <td>—</td>
-              <td class="col-featured">✓</td>
-              <td>✓ + Custom SQL reports</td>
-            </tr>
-            <tr data-cat="security">
-              <td>Two-Factor Authentication (2FA)</td>
-              <td>✓</td>
-              <td class="col-featured">✓</td>
-              <td>✓ (Enforced)</td>
-            </tr>
-            <tr data-cat="security">
-              <td>SAML 2.0 Single Sign-On & Audit Logs</td>
-              <td>—</td>
-              <td class="col-featured">—</td>
-              <td>✓</td>
-            </tr>
+            <tr><td>Active Projects</td><td>Up to 3</td><td class="hi-col">Unlimited</td><td>Unlimited</td></tr>
+            <tr><td>Cloud Storage</td><td>1 GB</td><td class="hi-col">50 GB</td><td>100 GB / seat</td></tr>
+            <tr><td>Automations</td><td>50 runs / mo</td><td class="hi-col">2,500 runs / mo</td><td>Unlimited</td></tr>
+            <tr><td>SAML 2.0 SSO & Audit Logs</td><td>—</td><td class="hi-col">—</td><td>✓ Included</td></tr>
           </tbody>
         </table>
       </div>
     </section>
-
-    <!-- FAQ Accordion -->
-    <section id="faq" class="faq-section">
-      <div class="section-head centered">
-        <p class="eyebrow">GOT QUESTIONS?</p>
-        <h2>Frequently asked questions</h2>
-      </div>
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>Can I switch between Monthly and Yearly billing later?</summary>
-          <p>Yes. You can switch to annual billing at any time from your workspace settings. We automatically credit your unused monthly balance toward your annual invoice.</p>
-        </details>
-        <details class="faq-item">
-          <summary>What happens when my 14-day Pro trial ends?</summary>
-          <p>No credit card is charged upfront. At the end of 14 days, you can enter payment details to keep Pro features, or your workspace seamlessly downgrades to the free Starter plan with all your data intact.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How does seat-based pricing work on the Business plan?</summary>
-          <p>You only pay for active workspace members. Teams of 10+ seats automatically unlock a 10% volume discount, and teams of 25+ seats receive a 20% volume discount.</p>
-        </details>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-      <span>© 2026 Planify Technologies Inc. Make progress, together.</span>
-      <span>Thoughtful tools for meaningful work.</span>
-    </footer>
   </main>
 
-  <!-- Interactive Checkout / Plan Modal -->
-  <div id="plan-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-card">
-      <button type="button" class="modal-close" id="close-modal" aria-label="Close modal">✕</button>
-      <p class="eyebrow" id="modal-eyebrow">SELECTED PLAN</p>
-      <h3 id="modal-title">Start your Pro 14-day trial</h3>
-      <p class="modal-subtitle" id="modal-subtitle">Full access to unlimited projects & analytics. Cancel anytime in one click.</p>
-
-      <div class="order-box">
-        <div class="order-row">
-          <span id="summary-plan-name">Planify Pro (Monthly)</span>
-          <strong id="summary-subtotal">₹499</strong>
-        </div>
-        <div class="order-row muted" id="summary-discount-row" hidden>
-          <span>Annual / Volume Savings</span>
-          <span class="text-green" id="summary-savings">-₹1,200</span>
-        </div>
-        <div class="order-row muted">
-          <span>Estimated GST (18%)</span>
-          <span id="summary-tax">₹90</span>
-        </div>
-        <hr>
-        <div class="order-row total">
-          <span>Due Today</span>
-          <strong id="summary-total">₹0 (14-day free trial)</strong>
-        </div>
+  <!-- Checkout Modal -->
+  <div id="modal-bg" class="modal-bg" hidden>
+    <div class="modal">
+      <button class="close-x" onclick="closeModal()">✕</button>
+      <span class="tier-label">WORKSPACE CHECKOUT</span>
+      <h2 id="m-title" style="margin-top:6px;">Start Pro Trial</h2>
+      <div class="summary-card">
+        <div class="s-row"><span id="m-plan">Planify Pro</span><span id="m-sub">₹499</span></div>
+        <div class="s-row"><span>GST (18%)</span><span id="m-tax">₹90</span></div>
+        <div class="s-row"><span>Due Today</span><span id="m-total">₹0 (14-day trial)</span></div>
       </div>
-
-      <form id="checkout-form" class="checkout-form">
-        <label for="work-email">Work Email</label>
-        <input id="work-email" type="email" placeholder="you@company.com" required>
-
-        <label for="workspace-name">Workspace Name</label>
-        <input id="workspace-name" type="text" placeholder="e.g. Acme Studio" required>
-
-        <button type="submit" class="button dark full-btn" id="confirm-plan-btn">
-          Confirm & Launch Workspace <b>→</b>
-        </button>
+      <form id="m-form">
+        <input id="m-email" type="email" placeholder="Work email (you@company.com)" required />
+        <input id="m-ws" type="text" placeholder="Workspace name" required />
+        <button type="submit" class="cta primary">Launch Workspace →</button>
       </form>
-
-      <div id="checkout-success" class="success-state" hidden>
-        <div class="success-icon">✓</div>
-        <h4>Workspace Ready!</h4>
-        <p id="success-msg">We've sent a magic login link to your inbox.</p>
-        <button type="button" class="button light full-btn" id="done-modal-btn">Back to pricing</button>
-      </div>
+      <p id="m-done" hidden style="color:#34d399; font-weight:700; margin-top:12px;"></p>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script>
+    const state = { yearly: false, curr: "INR", sym: "₹", rate: 1, seats: 5 };
+
+    // Cursor spotlight
+    const aura = document.getElementById("cursor-aura");
+    window.addEventListener("mousemove", (e) => {
+      aura.style.left = e.clientX + "px";
+      aura.style.top = e.clientY + "px";
+    });
+
+    function fmt(inr) {
+      return Math.round(inr * state.rate).toLocaleString(state.curr === "INR" ? "en-IN" : "en-US");
+    }
+
+    function discountFor(seats) {
+      return seats >= 25 ? 0.2 : seats >= 10 ? 0.1 : 0;
+    }
+
+    function updateUI() {
+      document.querySelectorAll(".sym").forEach(el => el.textContent = state.sym);
+      document.querySelectorAll(".val").forEach(el => {
+        el.textContent = fmt(state.yearly ? +el.dataset.y : +el.dataset.m);
+      });
+      document.querySelectorAll(".dyn-note").forEach(el => {
+        el.textContent = state.yearly ? "Billed annually · 20% off" : "Billed monthly";
+      });
+
+      const baseSeat = state.yearly ? 160 : 200;
+      const disc = discountFor(state.seats);
+      const perSeat = Math.round(baseSeat * (1 - disc));
+      const bizTotal = perSeat * state.seats;
+
+      document.getElementById("biz-price").textContent = fmt(bizTotal);
+      document.getElementById("biz-unit").textContent = `/ mo (${state.seats} ${state.seats === 1 ? "seat" : "seats"})`;
+      document.getElementById("biz-note").textContent = `${state.yearly ? "Billed annually" : "Billed monthly"} · ${state.sym}${fmt(perSeat)}/seat`;
+      document.getElementById("biz-seats-li").textContent = `${state.seats} full workspace ${state.seats === 1 ? "seat" : "seats"}`;
+      document.getElementById("biz-storage-li").textContent = `${state.seats * 100} GB dedicated storage`;
+      document.getElementById("seat-txt").textContent = `${state.seats} ${state.seats === 1 ? "seat" : "seats"}`;
+
+      const badge = document.getElementById("vol-badge");
+      if (disc > 0) {
+        badge.hidden = false;
+        badge.textContent = `${disc * 100}% Volume Discount`;
+      } else {
+        badge.hidden = true;
+      }
+    }
+
+    document.getElementById("bill-btn").addEventListener("click", function () {
+      state.yearly = !state.yearly;
+      this.setAttribute("aria-checked", String(state.yearly));
+      document.getElementById("lbl-m").classList.toggle("active-lbl", !state.yearly);
+      document.getElementById("lbl-y").classList.toggle("active-lbl", state.yearly);
+      updateUI();
+    });
+
+    document.querySelectorAll(".curr-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".curr-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.curr = btn.dataset.curr;
+        state.sym = btn.dataset.sym;
+        state.rate = +btn.dataset.rate;
+        updateUI();
+      });
+    });
+
+    document.getElementById("seat-range").addEventListener("input", (e) => {
+      state.seats = +e.target.value;
+      updateUI();
+    });
+
+    function openModal(plan) {
+      const bg = document.getElementById("modal-bg");
+      document.getElementById("m-form").hidden = false;
+      document.getElementById("m-done").hidden = true;
+      document.getElementById("m-title").textContent = `Planify ${plan}`;
+
+      let monthly = 0;
+      if (plan === "Pro") monthly = state.yearly ? 399 : 499;
+      if (plan === "Business") {
+        const base = state.yearly ? 160 : 200;
+        monthly = Math.round(base * (1 - discountFor(state.seats))) * state.seats;
+      }
+      const sub = state.yearly ? monthly * 12 : monthly;
+      const tax = Math.round(sub * 0.18);
+
+      document.getElementById("m-plan").textContent = `${plan} (${state.yearly ? "Yearly" : "Monthly"})`;
+      document.getElementById("m-sub").textContent = `${state.sym}${fmt(sub)}`;
+      document.getElementById("m-tax").textContent = `${state.sym}${fmt(tax)}`;
+      document.getElementById("m-total").textContent =
+        plan === "Pro" ? `${state.sym}0 today (14-day trial)` : `${state.sym}${fmt(sub + tax)}`;
+
+      bg.hidden = false;
+    }
+
+    function closeModal() {
+      document.getElementById("modal-bg").hidden = true;
+    }
+
+    document.getElementById("m-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("m-email").value;
+      const ws = document.getElementById("m-ws").value;
+      document.getElementById("m-form").hidden = true;
+      const done = document.getElementById("m-done");
+      done.hidden = false;
+      done.textContent = `✓ Workspace "${ws}" created! Check ${email} for your login link.`;
+    });
+
+    updateUI();
+  </script>
 </body>
 </html>
